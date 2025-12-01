@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHealth Assistant - AI Multi-Agent System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>EduHealth Assistant</h1>
+                    <p class="tagline">AI-powered multi-agent system for intelligent health & education support</p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="badge google-adk">
+                    <i class="fab fa-google"></i> Google ADK
+                </span>
+                <span class="badge gemini">
+                    <i class="fas fa-robot"></i> Gemini AI
+                </span>
+                <span class="badge multi-agent">
+                    <i class="fas fa-network-wired"></i> Multi-Agent
+                </span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="sidebar-section agent-info">
+                    <h3><i class="fas fa-cogs"></i> Active Agents</h3>
+                    <div class="agent-status">
+                        <div class="agent-tag health" id="health-agent-tag">
+                            <i class="fas fa-heartbeat"></i> 
+                            <div class="agent-details">
+                                <span class="agent-name">Health Agent</span>
+                                <span class="agent-status-indicator active">● Active</span>
+                            </div>
+                        </div>
+                        <div class="agent-tag education" id="education-agent-tag">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="agent-details">
+                                <span class="agent-name">Education Agent</span>
+                                <span class="agent-status-indicator active">● Active</span>
+                            </div>
+                        </div>
+                        <div class="agent-tag coordinator" id="coordinator-agent-tag">
+                            <i class="fas fa-network-wired"></i>
+                            <div class="agent-details">
+                                <span class="agent-name">Coordinator Agent</span>
+                                <span class="agent-status-indicator active">● Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section quick-actions">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div class="quick-buttons">
+                        <button class="quick-btn health-btn" onclick="askQuestion('What are some general wellness tips for better sleep?')">
+                            <i class="fas fa-bed"></i>
+                            <span>Sleep Wellness</span>
+                        </button>
+                        <button class="quick-btn education-btn" onclick="askQuestion('Explain machine learning concepts for beginners')">
+                            <i class="fas fa-laptop-code"></i>
+                            <span>Learn ML</span>
+                        </button>
+                        <button class="quick-btn health-btn" onclick="askQuestion('How to calculate BMI and what does it mean?')">
+                            <i class="fas fa-weight-scale"></i>
+                            <span>BMI Calculator</span>
+                        </button>
+                        <button class="quick-btn education-btn" onclick="askQuestion('Create a 4-week study plan for learning Python programming')">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Study Plan</span>
+                        </button>
+                        <button class="quick-btn health-btn" onclick="askQuestion('What should I do for headache relief and when to see a doctor?')">
+                            <i class="fas fa-head-side-virus"></i>
+                            <span>Headache Help</span>
+                        </button>
+                        <button class="quick-btn education-btn" onclick="askQuestion('Suggest learning resources for data science')">
+                            <i class="fas fa-database"></i>
+                            <span>Data Science</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section system-status">
+                    <h3><i class="fas fa-chart-line"></i> System Status</h3>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="status-label">API Connection</span>
+                            <span class="status-value active" id="api-status">Connected</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Gemini AI</span>
+                            <span class="status-value active" id="gemini-status">Online</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Session</span>
+                            <span class="status-value" id="session-status">Active</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Agents</span>
+                            <span class="status-value active" id="agents-status">3 Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section stats">
+                    <h3><i class="fas fa-chart-bar"></i> Session Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="messages-count">0</div>
+                            <div class="stat-label">Messages</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="health-queries">0</div>
+                            <div class="stat-label">Health Queries</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="education-queries">0</div>
+                            <div class="stat-label">Education Queries</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="response-time">0s</div>
+                            <div class="stat-label">Avg. Response</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <h2><i class="fas fa-comments"></i> AI Assistant Chat</h2>
+                        <div class="agent-indicator" id="agent-indicator">
+                            <i class="fas fa-robot"></i>
+                            <span>Ready to assist with health & education</span>
+                        </div>
+                    </div>
+                    <div class="chat-controls">
+                        <button class="control-btn" onclick="clearChat()" title="Clear Chat">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="control-btn" onclick="exportChat()" title="Export Chat">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="control-btn" onclick="toggleTheme()" title="Toggle Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Messages will be inserted here -->
+                    <div class="message bot welcome">
+                        <div class="message-header">
+                            <div class="message-sender">
+                                <i class="fas fa-robot"></i>
+                                <span>EduHealth Assistant</span>
+                            </div>
+                            <div class="message-time" id="welcome-time"></div>
+                        </div>
+                        <div class="message-content">
+                            <div class="welcome-message">
+                                <h3>👋 Welcome to EduHealth Assistant!</h3>
+                                <p>I'm your AI assistant powered by multiple specialized agents working together. I can help you with:</p>
+                                
+                                <div class="capabilities">
+                                    <div class="capability health">
+                                        <i class="fas fa-heartbeat"></i>
+                                        <div>
+                                            <strong>Health & Wellness</strong>
+                                            <p>General health information, wellness tips, symptom guidance</p>
+                                        </div>
+                                    </div>
+                                    <div class="capability education">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        <div>
+                                            <strong>Education & Learning</strong>
+                                            <p>Concept explanations, study plans, learning resources</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="disclaimer">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <p><strong>Important:</strong> I provide general information only. For medical concerns, consult healthcare professionals. I am not a substitute for professional advice.</p>
+                                </div>
+                                
+                                <p class="try-examples">Try asking: "How to study effectively" or "Tips for better sleep"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <div class="input-header">
+                            <div class="input-mode">
+                                <span class="mode-label">Input Mode:</span>
+                                <div class="mode-buttons">
+                                    <button class="mode-btn active" data-mode="text">
+                                        <i class="fas fa-keyboard"></i> Text
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="agent-selector">
+                                <span>Preferred Agent:</span>
+                                <select id="agent-select" onchange="updatePreferredAgent()">
+                                    <option value="auto">Auto-select (Recommended)</option>
+                                    <option value="health">Health Agent</option>
+                                    <option value="education">Education Agent</option>
+                                    <option value="both">Both Agents</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="input-area">
+                            <textarea 
+                                id="user-input" 
+                                placeholder="Type your question about health, education, or anything else... (Press Shift+Enter for new line, Enter to send)"
+                                rows="3"
+                                onkeydown="handleTextareaKey(event)"
+                            ></textarea>
+                            <div class="input-actions">
+                                <button class="action-btn" onclick="insertExample()" title="Insert Example">
+                                    <i class="fas fa-lightbulb"></i>
+                                </button>
+                                <button class="action-btn" onclick="clearInput()" title="Clear Input">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <button id="send-btn" onclick="sendMessage()" title="Send Message">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Send</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="input-footer">
+                            <div class="input-hints">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Try: "Create study plan for Python" or "BMI calculation guide"</span>
+                            </div>
+                            <div class="input-info">
+                                <span id="char-count">0/2000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Powered By</h4>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Google ADK</span>
+                        <span class="tech-badge">Gemini AI</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">Multi-Agent Architecture</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Hackathon Project</h4>
+                    <p>EduHealth Assistant - AI Agents for Good</p>
+                    <p class="track">Track: Education & Healthcare Innovation</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Important Disclaimer</h4>
+                    <p class="disclaimer-text">
+                        <i class="fas fa-exclamation-circle"></i>
+                        This AI provides general information only. Not medical or professional advice. 
+                        For medical concerns, consult healthcare professionals. For educational decisions, 
+                        consult qualified educators.
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>©  EduHealth Assistant - AI Multi-Agent System | Hackathon Submission</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Typing Indicator Template -->
+    <template id="typing-template">
+        <div class="message bot typing">
+            <div class="message-header">
+                <div class="message-sender">
+                    <i class="fas fa-robot"></i>
+                    <span>EduHealth Assistant</span>
+                </div>
+            </div>
+            <div class="message-content">
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <span>Thinking...</span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Message Template -->
+    <template id="message-template">
+        <div class="message {sender}">
+            <div class="message-header">
+                <div class="message-sender">
+                    <i class="{icon}"></i>
+                    <span>{senderName}</span>
+                </div>
+                <div class="message-time">{time}</div>
+            </div>
+            <div class="message-content">
+                {content}
+            </div>
+            <div class="message-footer">
+                <span class="agent-tag-small {agentClass}">
+                    <i class="{agentIcon}"></i>
+                    {agentName}
+                </span>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
